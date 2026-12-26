@@ -298,7 +298,34 @@ main {
   letter-spacing: -0.035em;
 }
 
-.results-heading > span {
+.results-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.results-limit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #77766f;
+  font-size: 12px;
+}
+
+.results-limit select {
+  border: 1px solid rgba(29, 29, 27, 0.16);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #1d1d1b;
+  padding: 7px 9px;
+}
+
+.results-limit select:focus-visible {
+  outline: 2px solid #77766f;
+  outline-offset: 2px;
+}
+
+.results-count {
   color: #77766f;
   font-size: 12px;
   text-transform: uppercase;
@@ -581,6 +608,12 @@ main {
 
   .results-heading {
     align-items: start;
+  }
+
+  .results-controls {
+    flex-direction: column;
+    align-items: end;
+    gap: 8px;
   }
 
   .lightbox {

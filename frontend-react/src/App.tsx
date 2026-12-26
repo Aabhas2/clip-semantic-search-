@@ -34,6 +34,7 @@ const suggestions = [
 function App() {
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
+  const [resultLimit, setResultLimit] = useState(5);
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -65,7 +66,7 @@ function App() {
     };
   }, [selectedResult]);
 
-  const search = async (searchQuery: string) => {
+  const search = async (searchQuery: string, limit = resultLimit) => {
     const cleanedQuery = searchQuery.trim();
 
     if (!cleanedQuery) {
@@ -96,7 +97,7 @@ function App() {
         },
         body: JSON.stringify({
           query: cleanedQuery,
-          limit: 5,
+          limit,
         }),
         signal: controller.signal,
       });
@@ -254,10 +255,29 @@ function App() {
           <section className="results-section" aria-live="polite">
             <div className="results-heading">
               <div>
-                <p className="eyebrow">TOP 5 RESULTS</p>
+                <p className="eyebrow">SEARCH RESULTS</p>
                 <h2>Matches for &ldquo;{submittedQuery}&rdquo;</h2>
               </div>
-              <span>{results.length} images</span>
+              <div className="results-controls">
+                <label className="results-limit">
+                  <span>Show</span>
+                  <select
+                    aria-label="Number of results to show"
+                    value={resultLimit}
+                    onChange={(event) => {
+                      const nextLimit = Number(event.currentTarget.value);
+                      setResultLimit(nextLimit);
+                      void search(submittedQuery, nextLimit);
+                    }}
+                  >
+                    <option value={5}>5</option>
+                    <option value={10}>10</option>
+                    <option value={20}>20</option>
+                  </select>
+                  <span>results</span>
+                </label>
+                <span className="results-count">{results.length} images</span>
+              </div>
             </div>
 
             <div className="result-grid">
